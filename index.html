@@ -242,9 +242,9 @@ tb.querySelectorAll('.bt').forEach(b=>{if(b.lastChild.textContent=='ذخیره')
 /* ضبط تابلو همراه صدا */
 let vr,vt;
 const rb=(()=>{const b=document.createElement('button');b.className='bt';b.innerHTML='<i>🎥</i><span>ضبط تابلو</span>';mic.after(b);return b})();
-rb.onclick=async()=>{if(vr&&vr.state=='recording'){vr.stop();return}
+rb.onclick=async()=>{if(window.counting)return;if(vr&&vr.state=='recording'){vr.stop();return}
 if(!window.MediaRecorder||!cv.captureStream)return toast('این مرورگر ضبط تابلو را پشتیبانی نمی‌کند. با کروم باز کنید.');
-const W=bd.clientWidth,H=bd.clientHeight,c=document.createElement('canvas'),k=Math.min(2,1280/Math.max(W,H));c.width=Math.round(W*k/2)*2;c.height=Math.round(H*k/2)*2;const x=c.getContext('2d');
+const W=bd.clientWidth,H=bd.clientHeight,c=document.createElement('canvas'),k=(window.recQ||360)/Math.min(W,H);c.width=Math.round(W*k/2)*2;c.height=Math.round(H*k/2)*2;const x=c.getContext('2d');
 const frame=()=>{x.setTransform(k,0,0,k,0,0);x.fillStyle=['#225042','#143660','#fff','#fff'][bgi];x.fillRect(0,0,W,H);bgDraw(x,W,H);
 if(bgi==3){x.fillStyle='#bcd6ee';for(let i=0;i<W;i+=34)x.fillRect(i,0,1,H);for(let j=0;j<H;j+=34)x.fillRect(0,j,W,1)}
 for(const d of ob.children){const o=d._o,i=d.firstChild;if(o.k=='t')drawObj(x,o);else if(i.complete&&i.naturalWidth){x.save();x.translate(o.x,o.y);x.rotate((o.a||0)*Math.PI/180);const h=o.z*i.naturalHeight/i.naturalWidth;x.drawImage(i,-o.z/2,-h/2,o.z,h);x.restore()}}
@@ -252,10 +252,10 @@ x.drawImage(cv,0,0,W,H)};
 frame();const st=c.captureStream(15);let au=null;
 if(!window.recMute)try{au=await navigator.mediaDevices.getUserMedia({audio:true});au.getTracks().forEach(t=>st.addTrack(t))}catch(e){st.getTracks().forEach(t=>t.stop());toast('میکروفون اجازه ندارد ('+e.name+'). از تنظیمات سایت در کروم، میکروفون را مجاز کنید یا «بی‌صدا» را بزنید.');return}
 const ty=['video/mp4','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'',ch=[];
-vr=new MediaRecorder(st,ty?{mimeType:ty}:{});vr.ondataavailable=e=>ch.push(e.data);
+vr=new MediaRecorder(st,{...(ty?{mimeType:ty}:{}),videoBitsPerSecond:window.recQ==480?1000000:600000,audioBitsPerSecond:64000});vr.ondataavailable=e=>ch.push(e.data);
 vr.onstop=()=>{clearInterval(vt);st.getTracks().forEach(t=>t.stop());rb.classList.remove('rd');rb.lastChild.textContent='ضبط تابلو';
 const m=(vr.mimeType||'video/webm').split(';')[0];fin(new Blob(ch,{type:m}),'board-'+Date.now()+(m.includes('mp4')?'.mp4':'.webm'),m,0,'فیلم آماده است. «دانلود» یا «اشتراک» را بزنید.',c.toDataURL('image/jpeg',.7))};
-vr.start(1000);vt=setInterval(frame,66);rb.classList.add('rd');rb.lastChild.textContent='توقف فیلم'};
+await countIn();vr.start(1000);vt=setInterval(frame,66);rb.classList.add('rd');rb.lastChild.textContent='توقف فیلم'};
 
 /* هر بار تختهٔ تازه؛ بازیابی فقط به خواست معلم */
 (async()=>{let j;try{j=await kv('get','state')}catch(e){}try{j=j||localStorage.getItem(KEY)}catch(e){}if(!j)return;
@@ -390,14 +390,18 @@ const panel5=panel;panel=function(k){if(k!='am')return panel5(k);pn.dataset.k=k;
 /* شکل‌های اندازه‌دار برای محیط و مساحت (هر سانتی‌متر = ۳۰ واحد) */
 const F={sq:['مربع',[[0,0],[5,0],[5,5],[0,5]],['۵','۵','۵','۵']],rc:['مستطیل',[[0,0],[8,0],[8,4],[0,4]],['۸','۴','۸','۴']],
 pa:['متوازی‌الاضلاع',[[3,0],[10,0],[7,4],[0,4]],['۷','۵','۷','۵'],[3,0,3,4,'۴']],rh:['لوزی',[[4,0],[8,3],[4,6],[0,3]],['۵','۵','۵','۵']],
-zl:['ذوزنقه',[[3,0],[7,0],[10,4],[0,4]],['۴','۵','۱۰','۵'],[3,0,3,4,'۴']],tr:['مثلث',[[3,0],[6,4],[0,4]],['۵','۶','۵'],[3,0,3,4,'۴']]};
+zl:['ذوزنقه',[[3,0],[7,0],[10,4],[0,4]],['۴','۵','۱۰','۵'],[3,0,3,4,'۴']],tr:['مثلث متساوی‌الساقین',[[2.5,0],[5,6],[0,6]],[],[2.5,0,2.5,6]],
+te:['مثلث متساوی‌الاضلاع',[[3,0],[6,5.2],[0,5.2]],[],[3,0,3,5.2]],
+tg:['مثلث قائم‌الزاویه',[[0,0],[6,5],[0,5]],[]],
+ts:['مثلث مختلف‌الاضلاع',[[2,0],[8,5],[0,5]],[],[2,0,2,5]],
+to:['مثلث با زاویهٔ باز',[[0,0],[8,4],[3,4]],[]]};
 const MS4=MS;MS=function(v,pv){const[k,a]=v.split(':');if(k!='sh'||!a.startsWith('m_'))return MS4(v,pv);const[,pts,len,h]=F[a.slice(2)],f=pv||bgi<2?'#fff':'#222',X=x=>40+x*30,Y=y=>30+y*30,mx=Math.max(...pts.map(q=>q[0])),my=Math.max(...pts.map(q=>q[1])),cx_=mx/2,cy=my/2;
 const T=(x,y,t)=>`<text x='${x}' y='${y+6}' font-size='18' fill='${f}' text-anchor='middle' font-family='Tahoma'>${t}</text>`;
 let g=`<polygon points='${pts.map(q=>X(q[0])+','+Y(q[1])).join(' ')}' fill='#4db6ff44' stroke='${f}' stroke-width='3'/>`;
-pts.forEach((q,i)=>{const r=pts[(i+1)%pts.length],x=(q[0]+r[0])/2,y=(q[1]+r[1])/2,dx=x-cx_,dy=y-cy,d=Math.hypot(dx,dy)||1;g+=T(X(x)+dx/d*22,Y(y)+dy/d*18,len[i])});
-if(h)g+=`<path d='M${X(h[0])} ${Y(h[1])}V${Y(h[3])}' stroke='#ffb000' stroke-width='3' stroke-dasharray='7'/>`+T(X(h[0])+14,Y((h[1]+h[3])/2),h[4]);
+pts.forEach((q,i)=>{const r=pts[(i+1)%pts.length],x=(q[0]+r[0])/2,y=(q[1]+r[1])/2,dx=x-cx_,dy=y-cy,d=Math.hypot(dx,dy)||1;});
+if(h)g+=`<path d='M${X(h[0])} ${Y(h[1])}V${Y(h[3])}' stroke='#ffb000' stroke-width='3' stroke-dasharray='7'/>`;
 return svg(mx*30+80,my*30+60,g)};
-Object.entries(F).forEach(([k,v])=>MI.push([v[0]+' اندازه‌دار','sh:m_'+k]));
+Object.entries(F).forEach(([k,v])=>MI.push([v[0],'sh:m_'+k]));
 const coin5=coin;coin=function(v){coin5(v);if(String(v).startsWith('sh:m_')){sel._o.z=Math.min(300,bd.clientWidth*.75);place(sel)}};
 </script>
 <style>#bar{position:absolute;left:0;right:0;bottom:0;z-index:7;display:none;background:#081a3bf2;padding:6px;text-align:center}#bar button{font:inherit;border:0;border-radius:12px;padding:8px 12px;margin:3px;background:#1d4585;color:#fff}</style>
@@ -534,5 +538,20 @@ const rec=make('⏺️','ضبط',()=>{const on=recOn();if(on)return on.click();m
 money.before(math);bgb.after(rec);[money,cui,pat,stat,video,voice].forEach(x=>x.style.display='none');
 const sync=()=>{const on=recOn();rec.lastChild.textContent=on?'توقف ضبط':'ضبط';rec.classList.toggle('rd',!!on)};
 [video,voice].forEach(x=>new MutationObserver(sync).observe(x,{subtree:true,childList:true,characterData:true}))}
+</script>
+<style>#recTm{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:9;display:none;background:#c62828;color:#fff;border-radius:20px;padding:6px 16px;font-weight:bold;pointer-events:none;white-space:nowrap}#recTm.big{top:35%;font-size:64px;padding:10px 34px}</style>
+<script>
+/* شمارش شروع و زمان‌سنج ضبط (در فیلم دیده نمی‌شود) */
+const recTm=document.createElement('div');recTm.id='recTm';bd.append(recTm);let recT0=0;
+async function countIn(){window.counting=true;pn.style.display='none';recTm.className='big';recTm.style.display='block';
+for(let i=3;i>0;i--){recTm.textContent=nf(i);await new Promise(r=>setTimeout(r,800))}recTm.className='';recTm.style.display='none';window.counting=false}
+setInterval(()=>{if(window.counting)return;const on=(vr&&vr.state=='recording')||mic.lastChild.textContent!='ضبط صدا';
+if(!on){recT0=0;recTm.style.display='none';return}recT0=recT0||Date.now();const n=Math.floor((Date.now()-recT0)/1000),two=x=>x.toLocaleString('fa-IR',{minimumIntegerDigits:2});
+recTm.style.display='block';recTm.textContent='⏺ در حال ضبط '+two(n/60|0)+':'+two(n%60)},300);
+/* انتخاب کیفیت فیلم */
+window.recQ=360;
+{const r=[...tb.querySelectorAll('.bt')].find(x=>x.lastChild.textContent=='ضبط'),go=r.onclick;
+r.onclick=()=>{go();if(pn.dataset.k!='rec2'||pn.style.display!='flex')return;const b=document.createElement('button');b.className='bt';
+const show_=()=>b.innerHTML='<i>⚙️</i><span>کیفیت '+nf(window.recQ)+'</span>';show_();b.onclick=()=>{window.recQ=window.recQ==360?480:360;show_()};pn.append(b)}}
 </script>
 </body></html>
