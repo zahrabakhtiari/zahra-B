@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4a1747">
+<title>یلدای تو، یک قصه‌ی قشنگ دارد</title>
+<style>
+@import url(''); 
+:root{--wine:#54183f;--berry:#8f2455;--pink:#f5a9c5;--gold:#ffd77b;--cream:#fff2dc;--purple:#4d397b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff8ee;font-family:Tahoma,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 18% 18%,#75437c 0,transparent 30%),radial-gradient(ellipse at 85% 70%,#75264d 0,transparent 35%),linear-gradient(145deg,#21183e,#4b1b49 52%,#291a3c);overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 22%,#fff 60%,transparent),radial-gradient(2px 2px at 70% 14%,#ffe8a6 60%,transparent),radial-gradient(1.5px 1.5px at 42% 65%,#fff 60%,transparent),radial-gradient(2px 2px at 90% 38%,#fff 60%,transparent),radial-gradient(1px 1px at 28% 82%,#ffe8a6 60%,transparent);background-size:230px 190px;opacity:.7;animation:twinkle 4s ease-in-out infinite alternate}
+body:after{transform:translate(50px,30px);opacity:.35;animation-delay:1.5s}
+@keyframes twinkle{to{opacity:.25}}
+.wrap{width:min(920px,94%);margin:auto;padding:28px 0 42px;position:relative;z-index:1}
+.moon{position:absolute;top:24px;left:8%;width:74px;height:74px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 35px #ffd77b88,0 0 75px #ffd77b55}
+.moon:after{content:"";position:absolute;top:-8px;left:22px;width:70px;height:70px;border-radius:50%;background:#332044}
+header{text-align:center;padding:35px 15px 12px}
+.kicker{color:#ffd98d;letter-spacing:1px;font-size:14px}
+h1{font-size:clamp(27px,5vw,45px);line-height:1.6;margin:8px 0;color:#ffe7b0;text-shadow:0 3px 18px #ffb6d866}
+.subtitle{font-size:clamp(15px,2.5vw,19px);color:#ffe8f0;margin:0}
+.decor{display:flex;justify-content:center;align-items:center;gap:22px;font-size:clamp(38px,7vw,65px);margin:18px 0 8px;filter:drop-shadow(0 8px 12px #160d2b88)}
+.fruit{display:inline-block;animation:bob 3s ease-in-out infinite}.fruit:nth-child(2){animation-delay:.7s}
+@keyframes bob{50%{transform:translateY(-9px) rotate(3deg)}}
+.panel{max-width:620px;margin:20px auto 0;padding:26px 24px;border:1px solid #ffdfa866;border-radius:26px;background:linear-gradient(135deg,#fff1df1c,#fff1df0b);box-shadow:0 18px 55px #160d2b66;backdrop-filter:blur(8px);text-align:center}
+.welcome{font-size:18px;color:#ffe2ed;margin:0 0 20px}
+label{display:block;text-align:right;margin:0 auto 9px;max-width:440px;color:#ffe3a8;font-size:15px}
+select{width:min(100%,440px);padding:15px 16px;border-radius:14px;border:2px solid #e8b6ce;background:#fff8ef;color:#522044;font-size:17px;font-family:inherit;outline:none}
+button{font-family:inherit;border:0;border-radius:14px;padding:14px 22px;font-size:16px;font-weight:bold;cursor:pointer;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.primary{margin-top:17px;color:#542044;background:linear-gradient(120deg,#ffe5a0,#f6a9c6);box-shadow:0 8px 22px #130d2b55}
+.secondary{background:#fff0dc;color:#5a2148;margin:7px}
+.note{font-size:12px;color:#f5d9e8;margin:15px 0 0}
+#gift{display:none;margin:28px auto 0;max-width:720px;text-align:center;animation:appear .8s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(25px) scale(.97)}to{opacity:1;transform:none}}
+.magic-pomegranate{font-size:82px;display:inline-block;filter:drop-shadow(0 0 25px #ffb6cf);animation:pop .9s cubic-bezier(.2,1.5,.5,1) both}
+@keyframes pop{from{transform:scale(.1) rotate(-35deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.card{position:relative;overflow:hidden;margin:12px auto 15px;padding:30px clamp(18px,5vw,48px);border:3px double #d79b55;border-radius:24px;color:#55203f;background:radial-gradient(circle at 50% 0,#fff9e9,#ffe8dc 70%,#f9d5d9);box-shadow:0 18px 50px #100a2666}
+.card:before{content:"✦  ✧  ✦  ✧  ✦";display:block;color:#b47a3f;letter-spacing:10px;font-size:15px;margin-bottom:12px}
+.card:after{content:"";position:absolute;inset:9px;border:1px solid #d5a56b;border-radius:17px;pointer-events:none}
+.card h2{color:#8e2857;font-size:clamp(22px,4vw,30px);margin:6px 0 14px;line-height:1.5}
+.card .student{font-size:20px;font-weight:bold;color:#63306b;margin:0 0 12px}
+.card .fortune{font-size:clamp(16px,2.5vw,19px);line-height:2.15;text-align:justify;margin:0 auto;max-width:590px;white-space:pre-line}
+.signature{margin:22px 0 0;color:#922d5d;font-weight:bold;font-size:17px}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+footer{text-align:center;color:#f4d5e4;font-size:13px;margin:30px 0 0}
+.sparkle{color:#ffd77b}
+@media(max-width:520px){.wrap{padding-top:15px}.moon{width:48px;height:48px;top:15px;left:5%}.moon:after{width:46px;height:46px;left:16px;top:-5px}.panel{padding:22px 16px}.card{padding:25px 18px}.magic-pomegranate{font-size:66px}}
+@media print{body{background:#fff}.wrap>header,.panel,.actions,footer,.moon{display:none!important}#gift{display:block!important}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="moon"></div>
+<main class="wrap">
+<header>
+<div class="kicker">✧ جشن بلندترین شب سال ✧</div>
+<h1>یلدای تو، یک قصه‌ی قشنگ دارد...</h1>
+<p class="subtitle">یک شب پر از ستاره، قصه و آرزوهای شیرین</p>
+<div class="decor"><span class="fruit">🍉</span><span class="fruit">❤️</span><span class="fruit">🍎</span></div>
+</header>
+<section class="panel" id="chooser">
+<p class="welcome">یک هدیه کوچک برای تو، دوست یلدایی من!</p>
+<label for="student">اسم قشنگت را از این فهرست انتخاب کن:</label>
+<select id="student"><option value="">انتخاب نام دانش‌آموز...</option></select>
+<br>
+<button class="primary" id="openGift">🎁 باز کردن هدیه من</button>
+<p class="note">هر اسم، یک قصه و یک فال یلدایی مخصوص خودش دارد.</p>
+</section>
+<section id="gift" aria-live="polite">
+<div class="magic-pomegranate">❤️‍🔥</div>
+<div class="card" id="fortuneCard">
+<div class="student" id="studentName"></div>
+<h2 id="fortuneTitle"></h2>
+<p class="fortune" id="fortuneText"></p>
+<div class="signature">با مهر، خانم زهرا بختیاری ❤️</div>
+</div>
+<div class="actions">
+<button class="secondary" id="again">🎀 دیدن دوباره هدیه</button>
+<button class="primary" id="save">⬇ ذخیره کارت به‌صورت تصویر</button>
+</div>
+</section>
+<footer>با آرزوی روزهایی روشن، دل‌هایی مهربان و لبخندهایی همیشگی برای دخترهای نازنین کلاس چهارم ۱ <span class="sparkle">✦</span></footer>
+</main>
+<script>
+const fortunes = [
+["دانه‌ی انارِ آرزوها","آلا جان، در دل تو آرزوهایی هست که مثل دانه‌های انار، هرکدام رنگ و زیبایی خودشان را دارند. هر بار که با پشتکار قدمی برمی‌داری، به یکی از آن آرزوها نزدیک‌تر می‌شوی. نگاه مهربانت می‌تواند روز کسی را روشن کند. به فکرهای قشنگت فرصت شکفتن بده و از پرسیدن و یادگرفتن نترس. یادت باشد قصه‌ی زیبای تو را تلاش و قلب مهربانت می‌نویسند."],
+["ستاره‌ای برای راه تو","النا جان، تو مثل ستاره‌ای هستی که حتی در تاریک‌ترین آسمان هم راه خودش را پیدا می‌کند. کنجکاوی و پرسیدن سؤال‌های تازه، کلیدهای کوچکی برای باز کردن درهای دانایی‌اند. اگر کاری دشوار شد، آن را به قدم‌های کوچک تقسیم کن و با آرامش ادامه بده. مهربانی تو دوستی‌ها را گرم‌تر می‌کند. به توانایی‌هایت اعتماد داشته باش؛ هر روز فرصت تازه‌ای برای درخشیدن است."],
+["قصه‌ی شکوفه‌ی صورتی","بهسا عزیز، در قلب تو لطافتی هست که به اطرافیانت حس خوبی می‌بخشد. لبخند و همراهی تو می‌تواند یک روز معمولی را به خاطره‌ای شیرین تبدیل کند. برای رسیدن به خواسته‌هایت، از تمرین کردن و دوباره تلاش کردن لذت ببر. هر اشتباه، فرصتی برای یادگیری چیز تازه‌ای است. آرزوهایت را مثل شکوفه‌ای کوچک با امید و کوشش پرورش بده."],
+["ماهتابِ مهربانی","بیتا جان، مهربانی تو مانند نور ماه، آرام و دلنشین است. وقتی با دقت به حرف دوستانت گوش می‌دهی، به آن‌ها نشان می‌دهی که چقدر ارزشمندند. در درس‌ها نیز با نظم و پشتکار می‌توانی توانایی‌های تازه‌ات را کشف کنی. به خودت اجازه بده ایده‌های نو داشته باشی و آن‌ها را با شجاعت بیان کنی. شب یلدا بهانه‌ای است تا به یاد بیاوری قلب خوبت یک هدیه‌ی باارزش است."],
+["هندوانه‌ی خنده‌های شیرین","پرنیای عزیز، شادی تو مثل رنگ سرخ هندوانه، به جمع دوستانت جان می‌دهد. هر وقت با حوصله چیزی را تمرین می‌کنی، توانایی تازه‌ای در خودت پیدا می‌کنی. برای آرزوهایت نقشه‌ای کوچک بکش و هر روز یک قدم به سویشان بردار. دوستی‌های خوب با راستگویی و توجه رشد می‌کنند و تو می‌توانی دوستی دلگرم‌کننده باشی. روزهای پیش رو پر از فرصت‌های تازه برای یادگرفتن و خندیدن‌اند."],
+["چراغ کوچکِ امید","پری ماه جان، نام زیبایت یادآور نوری آرام در آسمان شب است. تو می‌توانی با خیال‌پردازی و تلاش، ایده‌های قشنگت را به کارهای دوست‌داشتنی تبدیل کنی. لازم نیست همه‌چیز از همان بار اول بی‌نقص باشد؛ تمرین، راه را روشن‌تر می‌کند. وقتی موفقیت دوستانت را هم خوشحالانه جشن می‌گیری، قلبت بزرگ‌تر می‌شود. همیشه به قدم‌های کوچکی که برمی‌داری افتخار کن."],
+["قصه‌ی لبخندهای طلایی","ترنم جان، لبخند تو می‌تواند مثل یک آهنگ شاد در کلاس بپیچد. استعدادهایت را با امتحان کردن کارهای تازه کشف کن و از نتیجه‌های کوچک خوشحال شو. اگر در راه یادگیری به پرسشی رسیدی، با شجاعت آن را مطرح کن. مهربانی و همکاری تو دوستی‌ها را محکم‌تر می‌کند. آرزوهای قشنگت را جدی بگیر؛ با صبر و تلاش می‌توانی به آن‌ها نزدیک شوی."],
+["انارِ هزار امید","حلما عزیز، درون تو دنیایی از فکرهای رنگارنگ و امیدهای زیباست. هر روز می‌توانی چیزی تازه یاد بگیری و یک قدم به نسخه‌ی توانمندتر خودت نزدیک شوی. وقتی با دیگران مهربانانه رفتار می‌کنی، دانه‌های دوستی را در دل‌ها می‌کاری. به جای مقایسه‌ی خودت با دیگران، پیشرفت دیروز و امروزت را ببین. قصه‌ی تو پر از صفحه‌های سفید و فرصت‌های دوست‌داشتنی است."],
+["ستاره‌ی آسمان یلدا","رها جان، همان‌طور که نامت حس رهایی و پرواز دارد، خیال تو هم می‌تواند تا دوردست‌های قشنگ سفر کند. برای رسیدن به هدف‌هایت، شجاع باش و از قدم اول نترس. دقت و پشتکار، همراهان خوبی برای کشف استعدادهایت هستند. با یک کلمه‌ی دلگرم‌کننده می‌توانی به دوستت امید ببخشی. آسمان آرزوهایت بزرگ است؛ با باور به خودت به سوی آن پرواز کن."],
+["گلبرگِ آرامش","زینب عزیز، آرامش و مهربانی می‌توانند زیباترین نشانه‌های یک قلب بزرگ باشند. تو با تمرین و پرسیدن می‌توانی حتی موضوع‌های دشوار را هم کم‌کم یاد بگیری. هر بار که به دوستی کمک می‌کنی، دنیای کلاس را دوست‌داشتنی‌تر می‌سازی. برای خودت هدف‌های کوچک و روشن انتخاب کن و از پیشرفتت خوشحال باش. یلدایت پر از قصه‌های شیرین و امیدهای روشن باد."],
+["دانه‌ی درخشانِ انار","زهرا جان، هر دانه‌ی انار یادآور یک فرصت تازه است و تو هم پر از فرصت‌های کشف‌نشده‌ای. به ایده‌هایت بها بده و با شجاعت آن‌ها را امتحان کن. پشتکار تو می‌تواند راه رسیدن به هدف‌های قشنگت را هموار کند. حضور دوستان خوب و رفتار مهربانانه، شادی را چند برابر می‌کند. به خودت ایمان داشته باش و از درخشیدن نترس."],
+["قصه‌ی رنگینِ دوستی","سلین جان، تو می‌توانی با رفتار گرم و صمیمی‌ات رنگ تازه‌ای به دوستی‌ها ببخشی. هر روز یک چیز کوچک برای یادگرفتن پیدا کن و با شوق دنبالش برو. وقتی کاری سخت به نظر می‌رسد، چند نفس آرام بکش و دوباره تلاش کن. صداقت و مهربانی تو گنج‌هایی هستند که همیشه همراهت می‌مانند. آرزوهایت را با امید نگه دار؛ راه‌های تازه کم‌کم پیدا می‌شوند."],
+["ماه نقره‌ایِ دانایی","سنا عزیز، ذهن پرسشگر تو می‌تواند پنجره‌های تازه‌ای رو به دانایی باز کند. از کنجکاوی‌ات مراقبت کن و برای پیدا کردن پاسخ‌ها با حوصله جست‌وجو کن. هر موفقیت کوچک، نشانه‌ای از توانایی و تلاش توست. با تشویق دوستانت، شادی موفقیت را در جمع پخش کن. شب یلدا برایت یادآور این باشد که نور دانایی با هر پرسش روشن‌تر می‌شود."],
+["مرواریدِ قلب مهربان","شیرین جان، شیرینی نامت با مهربانی رفتارت زیباتر می‌شود. توجه به احساس دیگران، هدیه‌ای ارزشمند است که تو می‌توانی هر روز ببخشی. در مسیر درس و هنر، به خودت فرصت تجربه کردن بده و از تمرین خسته نشو. ایده‌های تازه‌ات را دست‌کم نگیر؛ شاید آغاز یک کار فوق‌العاده باشند. روزهایت پر از خنده‌های واقعی و دوستی‌های ماندگار باد."],
+["چراغِ تلاش و پیروزی","فائزه جان، هر بار که با وجود سختی دوباره تلاش می‌کنی، چراغ توانایی‌هایت روشن‌تر می‌شود. تو لازم نیست با سرعت دیگران پیش بروی؛ مسیر یادگیری هرکس مخصوص خودش است. از کمک خواستن و کمک کردن خجالت نکش، چون همکاری دل‌ها را نزدیک می‌کند. برای آرزوهایت برنامه‌ای ساده داشته باش و به آن وفادار بمان. به قدم‌هایی که برداشته‌ای افتخار کن."],
+["قصه‌ی آفتاب در دل شب","فاطمه جان، حتی در بلندترین شب سال هم امید مثل آفتاب در دل‌ها می‌تابد. تو با قلب مهربان و تلاش آرامت می‌توانی کارهای ارزشمند زیادی انجام بدهی. هر روز فرصتی است تا یک مهارت تازه را تمرین کنی و از خودت چیز جدیدی کشف کنی. با دوستانت لحظه‌های شاد بساز و موفقیت‌هایشان را از ته دل تبریک بگو. آینده از همین انتخاب‌های کوچک و قشنگ ساخته می‌شود."],
+["ستاره‌ی آرزوهای روشن","فاطمه زهرا جان، آرزوهای تو مثل ستاره‌های آسمان یلدا ارزش تماشا و دنبال کردن دارند. برای نزدیک شدن به آن‌ها، قدم‌های کوچک اما پیوسته بردار. صدای مهربان و نگاه امیدوار تو می‌تواند به اطرافیانت دلگرمی بدهد. وقتی چیزی را هنوز بلد نیستی، آن را فرصتی برای یادگیری بدان. تو توانایی‌های زیادی داری که با تمرین شکوفا می‌شوند."],
+["قصه‌ی رنگین‌کمانِ امید","فاطمه عزیز، هر روز می‌تواند رنگ تازه‌ای به قصه‌ی زندگی‌ات اضافه کند. اگر روزی کاری سخت شد، به یاد بیاور که توانایی‌ها با تمرین رشد می‌کنند. با دقت و پشتکار، راه حل‌های تازه‌ای پیدا خواهی کرد. مهربانی تو مثل رنگی روشن، دوستی‌ها را زیباتر می‌کند. برای خودت آرزوهای بزرگ و قدم‌های کوچک انتخاب کن و از مسیر لذت ببر."],
+["انارِ شجاعت","فاطمه حلما جان، شجاعت همیشه به معنی نترسیدن نیست؛ گاهی یعنی با وجود نگرانی، یک بار دیگر امتحان کردن. تو می‌توانی با تمرین و صبر، از پس کارهای تازه بربیایی. وقتی به دوستت فرصت حرف زدن می‌دهی، نشان می‌دهی چقدر شنونده‌ی خوبی هستی. به فکرهای خلاقانه‌ات اعتماد کن و آن‌ها را با دیگران قسمت کن. یلدایت پر از دلگرمی و اتفاق‌های شیرین باشد."],
+["قصه‌ی هزار دانه‌ی شادی","فاطمه زهرا جان، در هر روز تو دانه‌ای از شادی پنهان شده که با نگاه امیدوار پیدا می‌شود. با یادگیری چیزهای تازه، این دانه‌ها را به باغی از تجربه تبدیل کن. تلاش تو حتی وقتی نتیجه فوری ندارد، ارزشمند است و تو را قوی‌تر می‌کند. مهربانی با خانواده و دوستان، گرمای دلنشینی به روزها می‌دهد. به خودت افتخار کن و اجازه بده استعدادهایت آرام‌آرام بدرخشند."],
+["ماهتابِ اعتمادبه‌نفس","فاطمه جان، صدای فکرها و ایده‌هایت ارزش شنیده شدن دارد. با احترام و اعتمادبه‌نفس نظرت را بیان کن و به نظر دیگران هم گوش بده. هر تمرین فرصتی است تا توانایی تازه‌ای در خودت پیدا کنی. اگر اشتباهی پیش آمد، از آن پلی برای یادگیری بساز. تو می‌توانی با مهربانی و تلاش، روزهای زیبایی برای خودت و اطرافیانت رقم بزنی."],
+["شکوفه‌ی شب یلدا","مارال عزیز، تو مثل شکوفه‌ای هستی که حتی در هوای سرد هم نوید بهار می‌دهد. خلاقیتت را در نقاشی، نوشتن، بازی یا یادگیری راه‌های تازه نشان بده. با برنامه‌ریزی و پشتکار می‌توانی به هدف‌هایت نزدیک شوی. یک دوست خوب بودن، یعنی گاهی شنیدن، گاهی همراهی و همیشه احترام گذاشتن. قلبت را از امید و آرزوهای قشنگ پر نگه دار."],
+["گنجینه‌ی قصه‌های خوب","محدثه جان، هر تجربه‌ی تازه می‌تواند قصه‌ای آموزنده به گنجینه‌ی ذهن تو اضافه کند. با پرسیدن سؤال و دنبال کردن علاقه‌هایت، راه‌های تازه‌ای برای رشد پیدا می‌کنی. تلاش‌های کوچک و منظم، نتیجه‌های ارزشمند می‌سازند. مهربانی تو می‌تواند دل دوستی را گرم کند، حتی با یک جمله‌ی ساده. در این شب بلند، برای خودت آرزوهایی روشن و پرامید داشته باش."],
+["چراغِ خیال‌های قشنگ","محیا جان، خیال‌های رنگارنگ تو می‌توانند شروع کارهای خلاقانه و دوست‌داشتنی باشند. به ایده‌هایت فرصت بده و از ساختن و آزمودن نترس. وقتی با حوصله تمرین می‌کنی، هر روز کمی بیشتر به توانایی‌هایت پی می‌بری. شادی‌ات را با دوستانت تقسیم کن و در روزهای سخت کنارشان باش. قصه‌ی تو هنوز پر از ماجراهای زیبا و یادگرفتنی است."],
+["دانه‌ی امید در دل زمستان","مرسانا عزیز، حتی در زمستان هم دانه‌های کوچک برای شکفتن آماده می‌شوند؛ توانایی‌های تو هم همین‌طور رشد می‌کنند. به خودت زمان بده و هر روز یک قدم در مسیر یادگیری بردار. وقتی به دیگران احترام می‌گذاری، دوستی‌های امن و شیرینی می‌سازی. از تجربه‌های تازه استقبال کن و موفقیت‌هایت را، هرچند کوچک، جشن بگیر. روزهای پیش رو می‌توانند پر از کشف‌های قشنگ باشند."],
+["ستاره‌ی صبور","مهتاب جان، نور مهتاب آرام است اما تمام شب را روشن می‌کند؛ تلاش پیوسته‌ی تو هم همین اثر را دارد. لازم نیست برای پیشرفت عجله کنی، کافی است دست از یادگیری نکشی. هر سؤال تازه دری به سوی دانایی است. با مهربانی و انصاف، همراه خوبی برای دوستانت باش. به مسیر خودت اعتماد کن و از دیدن رشد هر روزت لذت ببر."],
+["هندوانه‌ی لبخند","مهسا عزیز، خنده‌های تو می‌توانند مثل یک برش هندوانه‌ی شیرین، دورهمی را دلپذیر کنند. شادی را با شوخی‌های مهربانانه و رفتار دوستانه پخش کن. برای رسیدن به خواسته‌هایت، هدف را روشن کن و با تمرین جلو برو. اگر چیزی مطابق برنامه پیش نرفت، راه دیگری را با آرامش امتحان کن. تو شایسته‌ی تجربه‌های تازه، دوستی‌های خوب و موفقیت‌های دلنشین هستی."],
+["قصه‌ی رنگ‌های بنفش و طلا","مهلا جان، تو می‌توانی از هر روز ساده، خاطره‌ای رنگارنگ بسازی. استعدادهایت را با تجربه‌های گوناگون پیدا کن و برای رشدشان وقت بگذار. باور داشته باش که نظر و حضور تو در جمع ارزشمند است. با مهربانی به دیگران فرصت بده تا خودشان باشند. آرزوهایت را با امید دنبال کن؛ هر تلاش صادقانه یک قدم رو به جلوست."],
+["ماه و رازِ توانایی‌ها","نیایش عزیز، در وجود تو توانایی‌هایی هست که شاید هنوز همه‌ی آن‌ها را کشف نکرده باشی. با امتحان کردن کارهای تازه، فرصت شناختن آن‌ها را پیدا می‌کنی. پشتکار و نظم، دوستان همیشگی موفقیت‌اند. وقتی از ته دل برای دوستت خوشحال می‌شوی، شادی در دل خودت هم بیشتر می‌شود. به خودت فرصت رشد بده و به قصه‌ی زیبای زندگی‌ات امیدوار بمان."],
+["ستاره‌ی خوش‌خبر","ویانا جان، هر صبح می‌تواند خبر خوبی از یک یادگیری تازه با خودش بیاورد. با ذهن باز به استقبال تجربه‌ها برو و از پرسیدن نترس. تو می‌توانی با تلاش آرام و پیوسته، کارهایی را که امروز دشوارند بهتر انجام بدهی. مهربانی و احترام، دوستی‌هایت را محکم و دلنشین می‌کنند. برای روزهای آینده آرزوهای روشن داشته باش و به توانایی‌هایت تکیه کن."],
+["انارِ قصه‌گو","هانا عزیز، قلب تو پر از حرف‌های خوب و خیال‌های شنیدنی است. آن‌ها را با نوشتن، نقاشی یا گفت‌وگو به دنیا نشان بده. هر بار که برای یادگیری وقت می‌گذاری، به خودت هدیه‌ای ماندگار می‌دهی. با یک رفتار ساده می‌توانی به دوستت احساس ارزشمند بودن بدهی. قصه‌ی تو با امید، خلاقیت و مهربانی زیباتر می‌شود."],
+["چراغِ آرزوهای دور","یاسمین زینب جان، آرزوهای دور هم با قدم‌های نزدیک و کوچک دست‌یافتنی‌تر می‌شوند. برای هر خواسته‌ات یک کار ساده انتخاب کن و با حوصله انجامش بده. تو می‌توانی در کنار درس، به هنرها و علاقه‌های تازه هم فرصت بدهی. گوش دادن و همدلی، دوستی‌ها را عمیق‌تر می‌کند. به خودت باور داشته باش؛ توانایی‌هایت با تمرین بیشتر نمایان می‌شوند."],
+["قصه‌ی پروازِ خیال","یاسینا جان، خیال تو مثل پرنده‌ای آزاد می‌تواند راه‌های تازه‌ای برای دیدن دنیا پیدا کند. کنجکاوی‌ات را زنده نگه دار و از یاد گرفتن چیزهای متفاوت لذت ببر. اگر به مانعی رسیدی، از یک بزرگ‌تر یا دوست قابل اعتماد کمک بگیر و دوباره تلاش کن. با مهربانی، فضای اطرافت را امن و شادتر می‌کنی. در دفتر آرزوهایت جا برای اتفاق‌های شیرین و هدف‌های تازه بگذار."],
+["گل انارِ خوش‌قلبی","یسنا عزیز، خوش‌قلبی تو می‌تواند مثل گل انار، زیبایی آرامی به اطرافت ببخشد. با دیگران همان‌طور رفتار کن که دوست داری با تو رفتار شود. در یادگیری، استمرار از عجله مهم‌تر است؛ پس هر روز کمی تمرین کن. از بیان ایده‌هایت نترس و برای بهتر شدن به خودت فرصت بده. امیدوارم روزهایت پر از دوستی‌های گرم و لحظه‌های افتخارآمیز باشد."],
+["شب‌چراغِ لبخند","ریحانه جان، لبخند و نگاه امیدوار تو می‌تواند شب‌های طولانی را روشن‌تر کند. برای چیزهایی که دوست داری یاد بگیری، با اشتیاق وقت بگذار. هر بار که از پس کاری تازه برمی‌آیی، به خودت یادآوری کن که توانمند هستی. در دوستی‌ها، صداقت و بخشندگی را همراه خودت داشته باش. آرزوهای شیرینت را با تلاش و دلگرمی دنبال کن."],
+["قصه‌ی دانه‌ی یاقوتی","نرگس عزیز، تو مثل دانه‌ای یاقوتی در انار یلدا، ارزش و درخشش ویژه‌ی خودت را داری. لازم نیست شبیه هیچ‌کس دیگری باشی؛ ویژگی‌های خوب خودت را کشف و تقویت کن. با تمرین و صبوری می‌توانی در کارهایی که دوست داری پیشرفت کنی. مهربانی تو هدیه‌ای است که هرچه بیشتر تقسیم شود، بیشتر می‌شود. دلت همیشه روشن و روزهایت پر از فرصت‌های دوست‌داشتنی باد."]
+];
+const names = ["آلا راهی","النا مؤمنی دولت آبادی","بهسا شهشهانی","بیتا ایزدی","پرنیا یزدانی","پری ماه صفری احمدرضائی","ترنم عطائی","حلما کیهانی","رها آذریان اصفهانی","زینب دارالضیائی","زهرا سواری","سلین داتلی بگی","سنا کریم زاده باردئی","شیرین دارابی","فائزه میرحیدری پیکانی","فاطمه امینی هرندی","فاطمه زهرا نوروزی پور","فاطمه جعفری","فاطمه حلما آیتی","فاطمه زهرا منظوری امام زاده","فاطمه مومنی","مارال کیانی ابری","محدثه جعفری هرندی","محیا اسدی","مرسانا کشاورزهفدانی","مهتاب پولادی","مهسا شهبازی","مهلا سیستانی قهجاورستانی","نیایش اکبری","ویانا طاوسی","هانا غریب","یاسمین زینب اعرابی جشوقانی","یاسینا طاهری","یسنا یعقوبی کجانی","ریحانه قدیری","نرگس زمانی"];
+const select=document.getElementById('student');
+names.forEach((n,i)=>{const o=document.createElement('option');o.value=i;o.textContent=n;select.appendChild(o)});
+let current=-1;
+function reveal(){
+ const i=Number(select.value);
+ if(select.value==="" || !Number.isInteger(i) || !fortunes[i]){alert("اول اسم قشنگت را انتخاب کن!");return}
+ current=i;
+ document.getElementById('studentName').textContent=names[i];
+ document.getElementById('fortuneTitle').textContent=fortunes[i][0];
+ document.getElementById('fortuneText').textContent=fortunes[i][1];
+ const gift=document.getElementById('gift');gift.style.display='block';
+ gift.style.animation='none';void gift.offsetWidth;gift.style.animation='appear .8s ease both';
+ document.getElementById('chooser').style.display='none';
+ gift.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('openGift').addEventListener('click',reveal);
+document.getElementById('again').addEventListener('click',()=>{
+ document.getElementById('gift').style.display='none';
+ document.getElementById('chooser').style.display='block';
+ select.value='';
+ window.scrollTo({top:0,behavior:'smooth'});
+});
+function roundedRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.closePath()}
+document.getElementById('save').addEventListener('click',()=>{
+ if(current<0)return;
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+ canvas.width=1200;canvas.height=1500;
+ const g=ctx.createLinearGradient(0,0,1200,1500);g.addColorStop(0,'#fff6df');g.addColorStop(.55,'#ffe6e5');g.addColorStop(1,'#f8d4e5');ctx.fillStyle=g;ctx.fillRect(0,0,1200,1500);
+ // decorative night sky band
+ const sky=ctx.createLinearGradient(0,0,1200,380);sky.addColorStop(0,'#3c2357');sky.addColorStop(1,'#79264f');ctx.fillStyle=sky;ctx.fillRect(0,0,1200,380);
+ for(let k=0;k<85;k++){let x=(k*157)%1180+10,y=(k*83)%340+10;ctx.fillStyle=k%3?'#ffe5a3':'#fff';ctx.globalAlpha=.35+(k%5)*.12;ctx.beginPath();ctx.arc(x,y,k%4===0?3:2,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
+ ctx.fillStyle='#ffe5a3';ctx.font='bold 54px Tahoma';ctx.textAlign='center';ctx.fillText('✦ شب یلدایت مبارک ✦',600,105);
+ ctx.font='bold 68px Tahoma';ctx.fillStyle='#fff0c8';ctx.fillText('یلدای تو، یک قصه‌ی قشنگ دارد',600,220);
+ ctx.font='100px serif';ctx.fillText('🍉   ❤️   🍎',600,330);
+ roundedRect(ctx,55,420,1090,1015,38);ctx.fillStyle='#fff8e9';ctx.fill();ctx.strokeStyle='#c48b51';ctx.lineWidth=7;ctx.stroke();
+ ctx.strokeStyle='#e2b87d';ctx.lineWidth=2;roundedRect(ctx,78,443,1044,969,25);ctx.stroke();
+ ctx.fillStyle='#8c2c59';ctx.font='bold 54px Tahoma';ctx.fillText(names[current],600,555);
+ ctx.fillStyle='#60316d';ctx.font='bold 58px Tahoma';wrapText(ctx,fortunes[current][0],600,675,1000,75);
+ ctx.fillStyle='#512642';ctx.font='37px Tahoma';wrapText(ctx,fortunes[current][1],600,805,970,78);
+ ctx.fillStyle='#922d5d';ctx.font='bold 42px Tahoma';ctx.fillText('با مهر، خانم زهرا بختیاری ❤️',600,1350);
+ ctx.fillStyle='#a77843';ctx.font='30px Tahoma';ctx.fillText('کلاس چهارم ۱',600,1400);
+ const a=document.createElement('a');a.download='فال-یلدایی-'+names[current].replaceAll(' ','-')+'.png';a.href=canvas.toDataURL('image/png');a.click();
+});
+function wrapText(ctx,text,x,y,maxWidth,lineHeight){
+ const words=text.split(' ');let line='',lines=[];
+ for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}
+ if(line)lines.push(line);
+ lines.forEach((ln,i)=>ctx.fillText(ln,x,y+i*lineHeight));
+}
+</script>
+</body>
+</html>
