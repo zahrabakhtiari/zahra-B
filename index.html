@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<html lang="fa" dir="rtl"><head><script>function sf(a){return[...a.filter(s=>s.t=='f'),...a.filter(s=>s.t!='f')]}</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
 <title>تخته تعاملی خانم زهرا بختیاری</title>
 <meta name="claude:search" content="تخته تعاملی فارسی برای کلاس درس ابتدایی با عنوان به نام خالق اندیشه‌ها. معلم با قلم، ماژیک، پاک‌کن، متن با فونت‌های فارسی و سکه‌های ریالی روی تخته کار می‌کند و چند صفحه و چند پس‌زمینه دارد؛ می‌توان عکس یا PDF را وارد کرد، روی آن نوشت و صفحه‌ها را به‌صورت عکس یا PDF ذخیره کرد. ظاهر آن تخته سبز و سرمه‌ای کلاس است.">
@@ -26,7 +26,7 @@ h1{margin:0;font:400 clamp(22px,5.5vw,32px) f0,serif;color:var(--gold)}
 .b0{background:radial-gradient(#2c6250,#153b30)}.b1{background:radial-gradient(#1b4580,#0d2650)}.b2{background:#fff}
 .b3{background:linear-gradient(#bcd6ee 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,#bcd6ee 1px,transparent 1px) 0 0/34px 34px,#fff}
 #cv,#ob{position:absolute;inset:0;width:100%;height:100%}
-#cv{touch-action:none;z-index:2}#ob{pointer-events:none;z-index:1}body.mv #ob{z-index:3}body.tx #cv{pointer-events:none}
+#cv{touch-action:none;z-index:2}#ob{pointer-events:none;z-index:1}body.mv #cv{pointer-events:none}body.tx #cv{pointer-events:none}
 .ob{position:absolute;transform:translate(-50%,-50%);pointer-events:none;touch-action:none;white-space:pre-wrap;line-height:1.4}
 body.mv .ob,.ob.ed{pointer-events:auto}
 .ob.sel{outline:3px dashed var(--gold);outline-offset:5px}
@@ -108,7 +108,7 @@ function setTool(t){tool=t;document.body.classList.toggle('mv',t=='mv');document
 function setColor(i){col=COLS[i];if(sel&&sel._o.k=='t'){sel._o.c=col;place(sel)}if(tool=='e'||tool=='mv')if(!sel)setTool('p');upd()}
 function resize(){const r=bd.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);redraw()}
 function paint(s,f,g=cx){const p=s.p;g.save();g.lineCap=g.lineJoin='round';g.lineWidth=s.w;g.strokeStyle=s.c;if(s.t=='e')g.globalCompositeOperation='destination-out';if(s.t=='h')g.globalAlpha=.4;g.beginPath();const i0=Math.max(f,1);g.moveTo(...p[i0-1]);if(p.length==1)g.lineTo(p[0][0]+.01,p[0][1]);for(let i=i0;i<p.length;i++)g.lineTo(...p[i]);g.stroke();g.restore()}
-function redraw(){cx.clearRect(0,0,cv.width,cv.height);P().s.forEach(s=>paint(s,0))}
+function redraw(){cx.clearRect(0,0,cv.width,cv.height);sf(P().s).forEach(s=>paint(s,0))}
 const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 cv.addEventListener('pointerdown',e=>{if(tool=='mv'){desel();return}if(tool=='t'||dr)return;cv.setPointerCapture(e.pointerId);
 dr={id:e.pointerId,s:{t:tool,c:col,w:SZ[sz]*(tool=='h'?3:tool=='e'?4:1),p:[pt(e)]}};P().s.push(dr.s);P().r=[];paint(dr.s,0);pn.style.display='none'});
@@ -161,7 +161,7 @@ x.restore()}
 async function drawPage(n,W,H,k){const c=document.createElement('canvas');c.width=Math.round(W*k);c.height=Math.round(H*k);const x=c.getContext('2d');x.scale(k,k);x.fillStyle=['#1d4a3c','#12305c','#fff','#fff'][bgi];x.fillRect(0,0,W,H);bgDraw(x,W,H);
 if(bgi==3){x.strokeStyle='#bcd6ee';x.lineWidth=1;for(let i=0;i<W;i+=34){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}for(let j=0;j<H;j+=34){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}}
 const p=pg[n];for(const o of p.o){try{await drawObj(x,o)}catch(e){}}
-const sc=document.createElement('canvas');sc.width=c.width;sc.height=c.height;const sx=sc.getContext('2d');sx.scale(k,k);p.s.forEach(t=>paint(t,0,sx));x.drawImage(sc,0,0,W,H);return c}
+const sc=document.createElement('canvas');sc.width=c.width;sc.height=c.height;const sx=sc.getContext('2d');sx.scale(k,k);sf(p.s).forEach(t=>paint(t,0,sx));x.drawImage(sc,0,0,W,H);return c}
 let SB,SN='board.png',SM='image/png',SU;
 const SH0='عکس را چند ثانیه نگه دارید و «ذخیره» را بزنید. اگر ذخیره نشد، از گوشی اسکرین‌شات بگیرید.';
 function fin(bl,n,m,im,msg,th){SB=bl;SN=n;SM=m;if(SU)URL.revokeObjectURL(SU);SU=URL.createObjectURL(bl);const a=$('#sd');a.href=SU;a.download=n;const si=$('#si');if(im){si.src=SU;si.style.display=''}else if(th){si.src=th;si.style.display=''}else si.style.display='none';$('#sh').textContent=msg;$('#sv').style.display='flex'}
@@ -210,13 +210,13 @@ addEventListener('beforeunload',e=>{if(pg.some(x=>x.s.length)){e.preventDefault(
 /* نوشتهٔ روی عکس همراه عکس حرکت و بزرگ‌نمایی می‌شود */
 const rotP=(x,y,a)=>{a*=Math.PI/180;return[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]};
 const paint0=paint;
-paint=function(s,f,g){if(s.on){let o;for(const p of pg)o=o||p.o.find(q=>q.v===s.on);if(!o)return;const k=o.z/s.z0;
+paint=function(s,f,g){if(s.on){let o;for(const p of pg)o=o||p.o.find(q=>(q.k=='i'?q.v:q.id)===s.on);if(!o)return;const k=o.z/s.z0;
 s={t:s.t,c:s.c,w:s.w*k,p:s.p.map(q=>{const r=rotP(q[0]*o.z,q[1]*o.z,o.a||0);return[o.x+r[0],o.y+r[1]]})}}paint0(s,f,g)};
 cv.addEventListener('pointerup',e=>{if(!dr||e.pointerId!=dr.id)return;const s=dr.s,[x,y]=s.p[0];
-for(const d of [...ob.children].reverse()){const o=d._o;if(o.k!='i')continue;const l=rotP(x-o.x,y-o.y,-(o.a||0));
-if(Math.abs(l[0])<=d.offsetWidth/2&&Math.abs(l[1])<=d.offsetHeight/2){s.p=s.p.map(q=>rotP(q[0]-o.x,q[1]-o.y,-(o.a||0)).map(v=>v/o.z));s.on=o.v;s.z0=o.z;break}}},true);
-const place0=place;let raf;place=function(d){place0(d);if(d._o.k=='i'){cancelAnimationFrame(raf);raf=requestAnimationFrame(redraw)}};
-const rm0=rm;rm=function(d){if(d._o.k=='i')P().s=P().s.filter(s=>s.on!==d._o.v);rm0(d);redraw()};
+for(const d of [...ob.children].reverse()){const o=d._o;if(o.k=='t')continue;const l=rotP(x-o.x,y-o.y,-(o.a||0));
+if(Math.abs(l[0])<=d.offsetWidth/2&&Math.abs(l[1])<=d.offsetHeight/2){s.p=s.p.map(q=>rotP(q[0]-o.x,q[1]-o.y,-(o.a||0)).map(v=>v/o.z));s.on=oid(o);s.z0=o.z;break}}},true);
+const place0=place;let raf;place=function(d){place0(d);if(d._o.k!='t'&&P().s.some(s=>s.on)){cancelAnimationFrame(raf);raf=requestAnimationFrame(redraw)}};
+const rm0=rm;rm=function(d){P().s=P().s.filter(s=>s.on!==oid(d._o));rm0(d);redraw()};
 
 /* اسکناس (طرح آموزشی) */
 [[10000,'#4f8f5b','ده هزار'],[20000,'#3d7ea6','بیست هزار'],[50000,'#a8743a','پنجاه هزار'],[100000,'#7a5ca8','صد هزار'],[500000,'#b0524f','پانصد هزار'],[1000000,'#2f7f7a','یک میلیون']].forEach(([v,c,w])=>{
@@ -236,7 +236,7 @@ const coin1=coin;coin=function(v){coin1(v);if(v=='pv:3'){sel._o.z=Math.min(520,b
 
 /* ذخیرهٔ عکس */
 shot=async function(){try{const c=await drawPage(cur,bd.clientWidth,bd.clientHeight,2);c.toBlob(bl=>{if(!bl)return;
-fin(bl,'board-'+Date.now()+'.png','image/png',1,'در پنجرهٔ بازشده «ذخیرهٔ تصویر / گالری» را بزنید. اگر باز نشد «دانلود» را بزنید.');shr()},'image/png')}catch(e){toast('ذخیره عکس انجام نشد')}};
+fin(bl,'board-'+Date.now()+'.png','image/png',1,'«ذخیره در گالری» را بزنید یا «اشتراک‌گذاری» را انتخاب کنید.')},'image/png')}catch(e){toast('ذخیره عکس انجام نشد')}};
 tb.querySelectorAll('.bt').forEach(b=>{if(b.lastChild.textContent=='ذخیره')b.onclick=shot});
 
 /* ضبط تابلو همراه صدا */
@@ -250,11 +250,11 @@ if(bgi==3){x.fillStyle='#bcd6ee';for(let i=0;i<W;i+=34)x.fillRect(i,0,1,H);for(l
 for(const d of ob.children){const o=d._o,i=d.firstChild;if(o.k=='t')drawObj(x,o);else if(i.complete&&i.naturalWidth){x.save();x.translate(o.x,o.y);x.rotate((o.a||0)*Math.PI/180);const h=o.z*i.naturalHeight/i.naturalWidth;x.drawImage(i,-o.z/2,-h/2,o.z,h);x.restore()}}
 x.drawImage(cv,0,0,W,H)};
 frame();const st=c.captureStream(15);let au=null;
-if(!window.recMute)try{au=await navigator.mediaDevices.getUserMedia({audio:true});au.getTracks().forEach(t=>st.addTrack(t))}catch(e){st.getTracks().forEach(t=>t.stop());toast('میکروفون اجازه ندارد ('+e.name+'). از تنظیمات سایت در کروم، میکروفون را مجاز کنید یا «بی‌صدا» را بزنید.');return}
+if(!window.recMute)try{au=await navigator.mediaDevices.getUserMedia({audio:true});au.getTracks().forEach(t=>st.addTrack(t))}catch(e){st.getTracks().forEach(t=>t.stop());micHelp(e.name);return}
 const ty=['video/mp4','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'',ch=[];
 vr=new MediaRecorder(st,{...(ty?{mimeType:ty}:{}),videoBitsPerSecond:window.recQ==480?1000000:600000,audioBitsPerSecond:64000});vr.ondataavailable=e=>ch.push(e.data);
 vr.onstop=()=>{clearInterval(vt);st.getTracks().forEach(t=>t.stop());rb.classList.remove('rd');rb.lastChild.textContent='ضبط تابلو';
-const m=(vr.mimeType||'video/webm').split(';')[0];fin(new Blob(ch,{type:m}),'board-'+Date.now()+(m.includes('mp4')?'.mp4':'.webm'),m,0,'فیلم آماده است. «دانلود» یا «اشتراک» را بزنید.',c.toDataURL('image/jpeg',.7))};
+const m=(vr.mimeType||'video/webm').split(';')[0];fin(new Blob(ch,{type:m}),'board-'+Date.now()+(m.includes('mp4')?'.mp4':'.webm'),m,0,'فیلم آماده است. «ذخیره در گالری» یا «اشتراک‌گذاری» را بزنید.',c.toDataURL('image/jpeg',.7))};
 await countIn();vr.start(1000);vt=setInterval(frame,66);rb.classList.add('rd');rb.lastChild.textContent='توقف فیلم'};
 
 /* هر بار تختهٔ تازه؛ بازیابی فقط به خواست معلم */
@@ -492,7 +492,7 @@ tb.querySelectorAll('.bt').forEach(b=>{if(b.lastChild.textContent=='الگو')b.
 </script>
 <script>
 /* با زدن هر دکمهٔ نوار ابزار، نوار پایین بسته می‌شود؛ ضربهٔ دوبارهٔ «الگو» هم آن را می‌بندد */
-tb.addEventListener('click',e=>{const b=e.target.closest('.bt');if(!b)return;const was=bar.style.display=='block'&&bar.dataset.k=='pt';
+tb.addEventListener('click',e=>{const b=e.target.closest('.bt');if(!b)return;window._bw=bar.style.display=='block'?bar.dataset.k:'';const was=bar.style.display=='block'&&bar.dataset.k=='pt';
 bar.style.display='none';bar.dataset.k='';if(b.lastChild.textContent!='الگو')return;e.stopPropagation();pn.style.display='none';if(!was){patBar();bar.dataset.k='pt'}},true);
 </script>
 <script>
@@ -539,7 +539,7 @@ money.before(math);bgb.after(rec);[money,cui,pat,stat,video,voice].forEach(x=>x.
 const sync=()=>{const on=recOn();rec.lastChild.textContent=on?'توقف ضبط':'ضبط';rec.classList.toggle('rd',!!on)};
 [video,voice].forEach(x=>new MutationObserver(sync).observe(x,{subtree:true,childList:true,characterData:true}))}
 </script>
-<style>#recTm{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:9;display:none;background:#c62828;color:#fff;border-radius:20px;padding:6px 16px;font-weight:bold;pointer-events:none;white-space:nowrap}#recTm.big{top:35%;font-size:64px;padding:10px 34px}</style>
+<style>#recTm{position:absolute;bottom:12px;left:10px;z-index:9;display:none;background:#c62828;color:#fff;border-radius:20px;padding:6px 16px;font-weight:bold;pointer-events:none;white-space:nowrap}#recTm.big{top:35%;bottom:auto;left:50%;transform:translateX(-50%);font-size:64px;padding:10px 34px}</style>
 <script>
 /* شمارش شروع و زمان‌سنج ضبط (در فیلم دیده نمی‌شود) */
 const recTm=document.createElement('div');recTm.id='recTm';bd.append(recTm);let recT0=0;
@@ -547,7 +547,7 @@ async function countIn(){window.counting=true;pn.style.display='none';recTm.clas
 for(let i=3;i>0;i--){recTm.textContent=nf(i);await new Promise(r=>setTimeout(r,800))}recTm.className='';recTm.style.display='none';window.counting=false}
 setInterval(()=>{if(window.counting)return;const on=(vr&&vr.state=='recording')||mic.lastChild.textContent!='ضبط صدا';
 if(!on){recT0=0;recTm.style.display='none';return}recT0=recT0||Date.now();const n=Math.floor((Date.now()-recT0)/1000),two=x=>x.toLocaleString('fa-IR',{minimumIntegerDigits:2});
-recTm.style.display='block';recTm.textContent='⏺ در حال ضبط '+two(n/60|0)+':'+two(n%60)},300);
+recTm.style.display='block';recTm.style.bottom=(bar.style.display=='block'?bar.offsetHeight+10:12)+'px';recTm.textContent='⏺ '+two(n/60|0)+':'+two(n%60)},300);
 /* انتخاب کیفیت فیلم */
 window.recQ=360;
 {const r=[...tb.querySelectorAll('.bt')].find(x=>x.lastChild.textContent=='ضبط'),go=r.onclick;
@@ -569,5 +569,66 @@ const d=document.createElement('div');d.className='nm';d.textContent='آموزگ
 {const fit=()=>{const w=tb.offsetWidth-10,h=document.querySelector('header');av.style.width=w+'px';av.style.height=Math.round(w*1.013)+'px';
 h.style.paddingRight='5px';h.style.setProperty('--sp',(w)+'px');document.head.querySelector('#spx')||document.head.append(Object.assign(document.createElement('style'),{id:'spx',textContent:'header:after{width:var(--sp)!important}'}))};
 fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));document.fonts&&document.fonts.ready.then(fit);setTimeout(fit,500)}
+</script>
+<style>#sv>div:nth-child(3){display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#sv>div:nth-child(3)>*{min-width:150px;height:52px;line-height:52px;font-size:17px}#sv .r2{display:none}#sv .lnk{font-size:13px;opacity:.8;text-decoration:underline;cursor:pointer}</style>
+<script>
+/* ذخیرهٔ ساده: فقط «ذخیره در گالری» و «اشتراک‌گذاری» */
+{const SV=document.getElementById('sv'),row=SV.children[2];row.innerHTML='<a id="sd" download="board.png" onclick="dl(event);setTimeout(()=>{$(\'#sh\').textContent=\'✅ ذخیره شد. در گالری، آلبوم Download را ببینید.\'},300)">💾 ذخیره در گالری</a><button onclick="shr()">📤 اشتراک‌گذاری</button><button onclick="document.getElementById(\'sv\').style.display=\'none\'">✕ بستن</button>';
+const l=document.createElement('div');l.className='lnk';l.textContent='گزینه‌های PDF';l.onclick=()=>{const r=SV.querySelector('.r2');r.style.display=r.style.display=='flex'?'none':'flex'};SV.insertBefore(l,SV.querySelector('.r2'))}
+
+/* سطل رنگ و چسبیدن رنگ/نوشته به شکل */
+const FI=new Map();
+function oid(o){return o.k=='i'?o.v:(o.id||(o.id='o'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)))}
+const pre=m=>new Promise(ok=>{let i=FI.get(m);if(i&&i.complete)return ok();if(!i){i=new Image();i.src=m;FI.set(m,i)}i.onload=()=>{ok();redraw()};i.onerror=ok});
+const paint3=paint;paint=function(s,f,g){if(s.t!='f')return paint3(s,f,g);g=g||cx;let i=FI.get(s.m);if(!i){pre(s.m);return}if(!i.complete||!i.naturalWidth)return;
+g.save();if(s.on){let o;for(const p of pg)o=o||p.o.find(q=>(q.k=='i'?q.v:q.id)===s.on);if(!o){g.restore();return}const r=Math.PI/180,k=o.z/s.z0;g.translate(o.x,o.y);g.rotate((o.a||0)*r);g.scale(k,k);g.rotate(-s.a0*r);g.translate(-s.x0,-s.y0)}
+g.drawImage(i,0,0,s.W,s.H);g.restore()};
+const dp0=drawPage;drawPage=async function(n,W,H,k){await Promise.all(pg[n].s.filter(s=>s.t=='f').map(s=>pre(s.m)));return dp0(n,W,H,k)};
+async function bucket(x,y){const W=bd.clientWidth,H=bd.clientHeight,k=2,c=await drawPage(cur,W,H,k),g=c.getContext('2d'),w=c.width,h=c.height,d=g.getImageData(0,0,w,h).data,sx=Math.round(x*k),sy=Math.round(y*k);
+if(sx<0||sy<0||sx>=w||sy>=h)return;const i0=(sy*w+sx)*4,r0=d[i0],g0=d[i0+1],b0=d[i0+2],T=52,m=new Uint8Array(w*h),st=new Int32Array(w*h);let sp=0;st[sp++]=sy*w+sx;m[sy*w+sx]=1;
+const ok=q=>{const j=q*4;return Math.abs(d[j]-r0)<=T&&Math.abs(d[j+1]-g0)<=T&&Math.abs(d[j+2]-b0)<=T};
+while(sp){const p=st[--sp],px=p%w,py=(p/w)|0;
+if(px>0&&!m[p-1]&&ok(p-1)){m[p-1]=1;st[sp++]=p-1}if(px<w-1&&!m[p+1]&&ok(p+1)){m[p+1]=1;st[sp++]=p+1}
+if(py>0&&!m[p-w]&&ok(p-w)){m[p-w]=1;st[sp++]=p-w}if(py<h-1&&!m[p+w]&&ok(p+w)){m[p+w]=1;st[sp++]=p+w}}
+for(let r=0;r<1;r++){const n=m.slice();for(let p=0;p<m.length;p++)if(m[p]){const px=p%w;if(px>0)n[p-1]=1;if(px<w-1)n[p+1]=1;if(p>=w)n[p-w]=1;if(p<m.length-w)n[p+w]=1}m.set(n)}
+const t=document.createElement('canvas');t.width=t.height=1;const tg=t.getContext('2d');tg.fillStyle=col;tg.fillRect(0,0,1,1);const[R,G,B]=tg.getImageData(0,0,1,1).data;
+const o=document.createElement('canvas');o.width=w;o.height=h;const og=o.getContext('2d'),im=og.createImageData(w,h);for(let p=0;p<m.length;p++)if(m[p]){const j=p*4;im.data[j]=R;im.data[j+1]=G;im.data[j+2]=B;im.data[j+3]=255}og.putImageData(im,0,0);
+const f={t:'f',c:col,w:0,p:[[x,y]],m:o.toDataURL('image/png'),W,H};
+for(const e of [...ob.children].reverse()){const q=e._o;if(q.k=='t')continue;const l=rotP(x-q.x,y-q.y,-(q.a||0));if(Math.abs(l[0])<=e.offsetWidth/2&&Math.abs(l[1])<=e.offsetHeight/2){f.on=oid(q);f.a0=q.a||0;f.x0=q.x;f.y0=q.y;f.z0=q.z;break}}
+await pre(f.m);P().s.push(f);P().r=[];redraw()}
+cv.addEventListener('pointerdown',e=>{if(tool!='f')return;e.stopImmediatePropagation();e.preventDefault();const[x,y]=pt(e);bucket(x,y)},true);
+{const bk=document.createElement('button');bk.className='bt';bk.innerHTML='<i>🪣</i><span>سطل رنگ</span>';bk.onclick=()=>{if(tool=='f'&&window._bw=='fill')return;setTool('f');toast('رنگ را انتخاب کنید و داخل شکل بزنید')};tbs.e.after(bk);tbs.f=bk}
+</script>
+<style>#mh{position:fixed;inset:0;z-index:40;background:#000d;display:none;align-items:center;justify-content:center;padding:18px}#mh>div{background:#fff;color:#111;border-radius:18px;padding:18px;max-width:420px;line-height:1.9;font-size:15px;text-align:right}#mh button{border:0;border-radius:12px;background:#f2c14e;height:44px;padding:0 16px;font:600 15px Tahoma,sans-serif;margin:8px 4px 0 0}</style>
+<div id="mh"><div></div></div>
+<script>
+/* در حالت جابه‌جایی، زمینه‌ی لمس خالی انتخاب را برمی‌دارد */
+bd.addEventListener('pointerdown',e=>{if(tool=='mv'&&!e.target.closest('.ob,#sb,#pn,#pal,.pal,#bar,#fs,#lab'))desel()});
+/* نوار رنگ سریع برای سطل رنگ */
+function fillBar(){bar.innerHTML='';bar.dataset.k='fill';bar.style.display='block';
+COLS.forEach((c,i)=>{const b=document.createElement('button');b.className='sw'+(c==col?' on':'');b.style.cssText='background:'+c+';width:32px;height:32px;margin:3px;padding:0;vertical-align:middle';b.onclick=()=>{setColor(i);bar.style.display='none';bar.dataset.k=''};bar.append(b)})}
+const setTool0=setTool;setTool=function(t){setTool0(t);if(t=='f')fillBar();else if(bar.dataset.k=='fill'){bar.style.display='none';bar.dataset.k=''}};
+/* راهنمای میکروفن */
+async function micHelp(name){let st='';try{st=(await navigator.permissions.query({name:'microphone'})).state}catch(e){}
+const box=document.querySelector('#mh>div'),blocked=st=='denied';
+box.innerHTML='<b>میکروفون در دسترس نیست</b><br>'+(blocked?'کروم میکروفن را برای همین سایت بسته است (حتی اگر برای خود برنامه مجاز باشد).<br>۱) روی 🔒 یا ⓘ کنار نشانی بزنید.<br>۲) «مجوزها / Permissions» و بعد «میکروفن» را روی «مجاز / Allow» بگذارید.<br>۳) صفحه را تازه کنید و دوباره ضبط را بزنید.<br>یا: منوی کروم ← تنظیمات ← تنظیمات سایت ← میکروفن ← zahrabakhtiari.github.io ← مجاز.'
+:'اجازهٔ میکروفن داده نشد. اگر پنجرهٔ پرسش دیده نشد، این‌ها را بررسی کنید:<br>۱) تنظیمات گوشی ← برنامه‌ها ← Chrome ← مجوزها ← میکروفن ← مجاز.<br>۲) برنامهٔ دیگری (ضبط صفحه یا تماس) میکروفن را اشغال نکرده باشد.<br>۳) صفحه را از لینک github.io باز کرده باشید، نه از فایل داخل گوشی.')+
+'<br><small style="color:#666">('+name+(st?' / '+st:'')+')</small><br><button id="mh1">بستن</button><button id="mh2">ضبط بی‌صدا</button>';
+mh.style.display='flex';document.getElementById('mh1').onclick=()=>mh.style.display='none';
+document.getElementById('mh2').onclick=()=>{mh.style.display='none';window.recMute=true;[...tb.querySelectorAll('.bt')].find(x=>x.lastChild.textContent=='ضبط تابلو').click();pn.querySelectorAll('.bt')[1]&&pn.querySelectorAll('.bt')[1].click()}}
+</script>
+<script>
+/* نشانی نسخه: با زدن روی عکس معلم دیده می‌شود */
+{const b=document.getElementById('avb'),c=document.createElement('div');c.textContent='نسخهٔ تخته: ۱۴۰۵/۱۰/۱ — ج';c.style.cssText='position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff9;font-size:13px';b.append(c)}
+/* راهنمای دقیق‌تر میکروفن */
+micHelp=async function(name){let st='';try{st=(await navigator.permissions.query({name:'microphone'})).state}catch(e){}
+const box=document.querySelector('#mh>div'),busy=['NotReadableError','AbortError','TrackStartError'].includes(name);let t;
+if(busy)t='میکروفن الان دست برنامهٔ دیگری است.<br>۱) ضبط صفحه، تماس یا برنامهٔ ضبط صدا را ببندید.<br>۲) اگر در همین تخته «فقط صدا» روشن مانده، آن را خاموش کنید.<br>۳) اگر درست نشد، کروم را کامل ببندید و دوباره باز کنید.';
+else if(name=='NotFoundError')t='میکروفنی روی این دستگاه پیدا نشد.';
+else if(st=='denied')t='کروم میکروفن را برای همین سایت بسته است.<br>۱) روی علامت کنار نشانی و بعد «اجازه‌ها» بزنید.<br>۲) میکروفن را روشن کنید.<br>۳) صفحه را تازه کنید.';
+else t='سایت اجازه دارد، ولی خود گوشی میکروفن را نمی‌دهد. این‌ها را بررسی کنید:<br>۱) در پنل بالای گوشی (کشیدن از بالا) کلید «دسترسی به میکروفن» روشن باشد.<br>۲) تنظیمات ← برنامه‌ها ← Chrome ← مجوزها ← میکروفن ← «مجاز» یا «فقط هنگام استفاده».<br>۳) برنامهٔ دیگری (ضبط صفحه، تماس) میکروفن را اشغال نکرده باشد.';
+box.innerHTML='<b>میکروفون در دسترس نیست</b><br>'+t+'<br><small style="color:#666">('+name+(st?' / '+st:'')+')</small><br><button id="mh1">بستن</button><button id="mh2">ضبط بی‌صدا</button>';
+mh.style.display='flex';document.getElementById('mh1').onclick=()=>mh.style.display='none';
+document.getElementById('mh2').onclick=()=>{mh.style.display='none';window.recMute=true;[...tb.querySelectorAll('.bt')].find(x=>x.lastChild.textContent=='ضبط تابلو').click();pn.querySelectorAll('.bt')[1]&&pn.querySelectorAll('.bt')[1].click()}};
 </script>
 </body></html>
